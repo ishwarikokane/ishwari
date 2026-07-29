@@ -1,0 +1,181 @@
+Postman:
+Postman is an API development and testing tool that allows developers to create, test, organize, and debug APIs without writing frontend code.
+
+API:
+API stands for Application Programming Interface.
+It is a bridge that allows two applications to communicate.
+You
+ ↓
+Swiggy App
+ ↓
+Restaurant
+ ↓
+Food
+The API carries your request from the app to the restaurant and returns the response.
+
+REST API:
+REST API is a web service that follows REST (Representational State Transfer) principles.
+
+It uses HTTP methods like:
+GET
+POST
+PUT
+PATCH
+DELETE
+
+Most modern APIs are REST APIs
+
+HTTP:
+HTTP stands for Hypertext Transfer Protocol.
+It is used for communication between client and server.
+
+Browser/Postman
+      ↓
+HTTP Request
+      ↓
+Server
+      ↓
+HTTP Response
+      ↓
+Browser/Postman
+
+HTTP Methods:
+GET:
+Retrieve data.
+GET /users
+
+POST:
+Creates new data
+POST/users
+Body→
+{
+"name":"Ishwari",
+"age":22
+}
+it will creates the new user
+
+PUT:
+update entire resource
+PUT/users/5
+Body→
+{
+"name":"Ishwari",
+"age":23
+}
+
+PATCH:
+update only selected fields
+PATCH/users/5
+body→
+{
+"age":23
+}
+only age will change
+
+HEAD:
+Returns only headers
+No response body
+used to check: Content- type
+Server 
+Status
+
+URL structure
+https://api.example.com/users/5?city=Pune
+Breakdown:
+
+https://  → Protocol
+api.example.com → Host(Address of the server where the request goes)
+/users → Endpoint(it tell server what resource you want)
+/5 → Path Parameter(give me users with id= 5)
+? → Starts Query Parameters(filtering criteria)
+city=Pune  → Query Parameter(key-value pair)
+
+HTTP Status Codes
+1xx – Informational
+Code	Meaning
+100		Continue
+101		Switching Protocols
+
+2xx – Success
+Code	Meaning
+200		OK------------------get all the users then it will show OK
+201		Created---------------post method if we create any data
+202		Accepted----------------if we try to generate any data by post method then it
+                                                  will respond with accepted and data generation happen in background
+						  Eg: POST / api/report/generate
+204		No Content-----------------if we use DELETE method
+
+3xx – Redirection
+Code	Meaning
+301		Moved Permanently----------------->the resource you requested has been permanently moved to a new URL
+302		Found-------------------->GET/login server detects maintenance mode response will
+						   give as 302 found location :maintenance
+304		Not Modified----------------------->request1:GET/users/5
+								 response will OK
+								 request2:GET/users/5
+								 response:304 Not Modified 
+
+4xx – Client Errors
+Code	Meaning
+400		Bad Request------------------>API expect:{
+										"name":"abc",
+										"age":75
+									      }..and client send{"name":}..then it will shows an error
+401		Unauthorized----------------->GET/api/profile
+							request:Authorization:
+							(header is missing)
+							401 Unauthorized(Reason:User is not logged in or token is missing.)
+
+403		Forbidden------------------->DELETE /api/admin/users/5
+							JWT Token is valid.
+							User is authenticated.But role is ROLE_USER Required role is ROLE_ADMIN
+                                                 	Response:403 Forbidden
+
+404		Not Found--------------------->GET /api/products/9999
+								Product ID 9999 doesn't exist.
+								Response:404 Not Found
+
+405		Method Not Allowed---------------->API supports..GET /api/users and client sends  DELETE /api/users delete isn't allowed
+408		Request Timeout------------------->Client starts uploading a large file Internet disconnects.The request remains incomplete.Server waits.Eventually returns
+409		Conflict-------------------------->if we create new user using post but it is available previously and it should be unique so it will return conflict
+415		Unsupported Media Type----->API only accepts JSON...if we select text instead of json then it will return this 	error
+429		Too Many Requests--------------->limit of sending the request is exceed
+
+5xx – Server Errors
+Code	Meaning
+500		Internal Server Error--->Client requests...GET /api/orders/5...and backend code....Order order = null;
+							order.getId();Application throws NullPointerException
+501		Not Implemented----->client sends PATCH /api/users/10....patch logic is missing then it shows that error
+502		Bad Gateway-------->
+503		Service Unavailable--->client request..GET /api/products and server is under maintenance or overloaded 
+						     then response will be that
+504		Gateway Timeout
+
+JSON:
+JSON (JavaScript Object Notation) is the most common data format used in APIs.
+{
+  "id": 1,
+  "name": "Ishwari",
+  "skills": [
+    "Java",
+    "Python",
+    "SQL"
+  ]
+}
+
+API Testing in Postman
+You can test if an API behaves correctly.
+Eg:
+Status code is 200.
+Response contains a user ID.
+Response time is less than 500 ms.
+Required fields are present.
+
+Environment in postman:
+
+
+
+
+
+
+
